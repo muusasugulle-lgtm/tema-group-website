@@ -1,530 +1,75 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEMA Group SARL - Mining & Logistics Supply DRC</title>
-    <!-- Load Tailwind CSS -->
+    <title>TEMA Group - Website Under Construction</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Inter Font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8fafc; /* Slate-50 */
         }
-        /* Modern Gradient Text */
-        .text-gradient {
-            background: linear-gradient(to right, #f59e0b, #ea580c);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
-        /* Smooth Fade In */
-        .fade-in {
-            animation: fadeIn 0.8s ease-in;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #1e293b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #475569;
-            border-radius: 5px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #f59e0b;
-        }
-        
-        /* WhatsApp Floating Button Animation */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 100;
-            animation: pulse-green 2s infinite;
-        }
-        @keyframes pulse-green {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-        .whatsapp-float:hover {
-            transform: scale(1.1);
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased relative">
+<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center">
+    <div class="text-center px-4 max-w-2xl mx-auto">
+        <!-- Logo/Brand -->
+        <div class="mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-2">
+                TEMA <span class="text-amber-500">GROUP</span>
+            </h1>
+            <p class="text-slate-400 text-sm uppercase tracking-widest">Temagroup.co</p>
+        </div>
 
-    <!-- Firebase Imports and Setup -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, addDoc, collection, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        <!-- Construction Icon -->
+        <div class="mb-8 pulse-animation">
+            <svg class="w-24 h-24 mx-auto text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+        </div>
 
-        // Set log level to debug for troubleshooting
-        setLogLevel('Debug');
+        <!-- Main Message -->
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+            Website Under Construction
+        </h2>
+        <p class="text-xl text-slate-300 mb-8">
+            We're working hard to bring you an amazing experience.
+        </p>
+        <p class="text-slate-400 mb-12">
+            Our website is currently being updated. Please check back soon!
+        </p>
 
-        let db;
-        let auth;
-        let userId = 'unknown';
-        let appId = 'default-app-id';
-
-        const form = document.getElementById('contact-form');
-        const statusMessage = document.getElementById('status-message');
-        const submitButton = document.getElementById('submit-btn');
-
-        // Check if global variables are defined in the environment
-        if (typeof __app_id !== 'undefined') {
-            appId = __app_id;
-        }
-        let firebaseConfig = null;
-        if (typeof __firebase_config !== 'undefined') {
-            try {
-                firebaseConfig = JSON.parse(__firebase_config);
-            } catch (e) {
-                console.error("Error parsing __firebase_config:", e);
-            }
-        }
-        
-        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-
-        /**
-         * Initializes Firebase and authenticates the user.
-         */
-        async function initializeFirebase() {
-            if (!firebaseConfig) {
-                console.error("Firebase config is missing. Cannot initialize Firebase.");
-                return;
-            }
-
-            try {
-                const app = initializeApp(firebaseConfig);
-                db = getFirestore(app);
-                auth = getAuth(app);
-
-                // Authenticate using the provided custom token or sign in anonymously
-                if (initialAuthToken) {
-                    await signInWithCustomToken(auth, initialAuthToken);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                userId = auth.currentUser?.uid || crypto.randomUUID();
-                
-                form.addEventListener('submit', handleFormSubmit);
-
-            } catch (error) {
-                console.error("Firebase initialization or authentication failed:", error);
-                statusMessage.textContent = "Error: Could not connect to the database. Please try again later.";
-                statusMessage.classList.remove('hidden', 'text-green-600');
-                statusMessage.classList.add('text-red-600');
-            }
-        }
-
-        /**
-         * Handles the submission of the contact form.
-         * @param {Event} e The submit event.
-         */
-        async function handleFormSubmit(e) {
-            e.preventDefault();
-
-            if (!db) {
-                statusMessage.textContent = "Error: Database not initialized.";
-                statusMessage.classList.remove('hidden', 'text-green-600');
-                statusMessage.classList.add('text-red-600');
-                return;
-            }
-
-            const name = form.elements['name'].value.trim();
-            const company = form.elements['company'].value.trim();
-            const email = form.elements['email'].value.trim();
-            
-            // Collect items and quantities
-            const itemInputs = form.elements['item[]'];
-            const qtyInputs = form.elements['qty[]'];
-            const items = [];
-            
-            // Handle both single and multiple inputs
-            const itemArray = itemInputs.length ? Array.from(itemInputs) : [itemInputs];
-            const qtyArray = qtyInputs.length ? Array.from(qtyInputs) : [qtyInputs];
-            
-            for (let i = 0; i < itemArray.length; i++) {
-                const item = itemArray[i].value.trim();
-                const qty = qtyArray[i].value.trim();
-                if (item && qty) {
-                    items.push({ item: item, quantity: qty });
-                }
-            }
-
-            if (!name || !company || !email || items.length === 0) {
-                statusMessage.textContent = "Please fill in all fields and add at least one item.";
-                statusMessage.classList.remove('hidden', 'text-green-600');
-                statusMessage.classList.add('text-red-600');
-                return;
-            }
-
-            submitButton.disabled = true;
-            submitButton.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...`;
-            statusMessage.classList.add('hidden');
-
-            // Format items as a readable message for the database
-            const itemsText = items.map((it, idx) => `${idx + 1}. ${it.item} (Qty: ${it.quantity})`).join('\n');
-            
-            const leadData = {
-                name: name,
-                company: company,
-                email: email,
-                message: itemsText, // Store items as formatted text
-                items: items, // Also store as structured data
-                timestamp: new Date(),
-                userId: userId, // Record the user ID who submitted the lead
-                appId: appId
-            };
-
-            const collectionPath = `/artifacts/${appId}/public/data/leads`;
-
-            try {
-                await addDoc(collection(db, collectionPath), leadData);
-                
-                statusMessage.textContent = "Success! We have received your inquiry.";
-                statusMessage.classList.remove('hidden', 'text-red-600');
-                statusMessage.classList.add('text-green-600');
-                form.reset();
-                // Reset items table to one empty row
-                resetItemsTable();
-
-            } catch (error) {
-                console.error("Error writing document to Firestore:", error);
-                statusMessage.textContent = "Error submitting inquiry. Please try again.";
-                statusMessage.classList.remove('hidden', 'text-green-600');
-                statusMessage.classList.add('text-red-600');
-            } finally {
-                submitButton.disabled = false;
-                submitButton.textContent = 'Send Message';
-            }
-        }
-
-        // Start initialization
-        window.onload = initializeFirebase;
-    </script>
-
-    <!-- Item/Quantity Table Functions -->
-    <script>
-        function addItemRow() {
-            const tbody = document.getElementById('items-tbody');
-            const newRow = document.createElement('tr');
-            newRow.className = 'item-row';
-            newRow.innerHTML = `
-                <td class="py-2 px-3">
-                    <input type="text" name="item[]" placeholder="e.g., Mining Tyre 40.00R57" class="w-full bg-white border border-slate-300 rounded px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none" required>
-                </td>
-                <td class="py-2 px-3">
-                    <input type="number" name="qty[]" placeholder="Qty" min="1" class="w-full bg-white border border-slate-300 rounded px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none" required>
-                </td>
-                <td class="py-2 px-3">
-                    <button type="button" onclick="removeItemRow(this)" class="text-red-500 hover:text-red-700 text-lg font-bold" title="Remove row">×</button>
-                </td>
-            `;
-            tbody.appendChild(newRow);
-        }
-
-        function removeItemRow(button) {
-            const tbody = document.getElementById('items-tbody');
-            if (tbody.children.length > 1) {
-                button.closest('tr').remove();
-            } else {
-                alert('You must have at least one item row.');
-            }
-        }
-
-        function resetItemsTable() {
-            const tbody = document.getElementById('items-tbody');
-            tbody.innerHTML = `
-                <tr class="item-row">
-                    <td class="py-2 px-3">
-                        <input type="text" name="item[]" placeholder="e.g., Mining Tyre 40.00R57" class="w-full bg-white border border-slate-300 rounded px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none" required>
-                    </td>
-                    <td class="py-2 px-3">
-                        <input type="number" name="qty[]" placeholder="Qty" min="1" class="w-full bg-white border border-slate-300 rounded px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-transparent outline-none" required>
-                    </td>
-                    <td class="py-2 px-3">
-                        <button type="button" onclick="removeItemRow(this)" class="text-red-500 hover:text-red-700 text-lg font-bold" title="Remove row">×</button>
-                    </td>
-                </tr>
-            `;
-        }
-    </script>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/243811562990?text=Hello%20TEMA%20GROUP,%20I%20am%20interested%20in%20your%20mining%20supplies." target="_blank" class="whatsapp-float bg-[#25D366] text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-transform duration-300 group">
-        <!-- WhatsApp SVG Icon -->
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-        </svg>
-        <span class="absolute right-full mr-4 bg-slate-800 text-white text-xs font-bold py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-            Chat: +243-811 562 990
-        </span>
-    </a>
-
-    <!-- Navigation -->
-    <header class="bg-slate-900/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <!-- Brand -->
-            <div class="flex flex-col">
-                <div class="text-2xl font-extrabold tracking-tight">
-                    TEMA <span class="text-amber-500">GROUP</span>
-                </div>
-                <a href="https://Temagroup.co" target="_blank" class="text-xs text-slate-400 hover:text-amber-400 transition-colors uppercase tracking-widest font-semibold">
-                    Temagroup.co
-                </a>
-            </div>
-
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center space-x-8">
-                <a href="#overview" class="text-sm font-medium text-slate-300 hover:text-white transition duration-300">Overview</a>
-                <a href="#products" class="text-sm font-medium text-slate-300 hover:text-white transition duration-300">Products</a>
-                <a href="#locations" class="text-sm font-medium text-slate-300 hover:text-white transition duration-300">Locations</a>
-                <a href="https://wa.me/243811562990?text=Hello%20TEMA%20GROUP,%20I%20am%20interested%20in%20your%20mining%20supplies." target="_blank" class="bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold py-2.5 px-6 rounded-full shadow-lg hover:shadow-[#25D366]/20 transition-all duration-300 transform hover:scale-105 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-                    </svg>
-                    WhatsApp
-                </a>
-            </nav>
-            <!-- Mobile Menu Button -->
-            <a href="https://wa.me/243811562990?text=Hello%20TEMA%20GROUP,%20I%20am%20interested%20in%20your%20mining%20supplies." target="_blank" class="md:hidden bg-[#25D366] text-white p-2 rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+        <!-- Contact Info -->
+        <div class="bg-slate-800 rounded-2xl p-8 mb-8">
+            <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+            <p class="text-slate-300 mb-6">Need to reach us? Contact us via WhatsApp:</p>
+            <a href="https://wa.me/243811562990?text=Hello%20TEMA%20GROUP" target="_blank" class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold py-4 px-8 rounded-full shadow-lg hover:shadow-[#25D366]/20 transition-all duration-300 transform hover:scale-105">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
                     <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
                 </svg>
+                <span>+243-811 562 990</span>
             </a>
         </div>
-    </header>
 
-    <main>
-        <!-- Modern Hero Section -->
-        <section id="hero" class="relative bg-slate-900 text-white py-24 md:py-40 overflow-hidden">
-            <!-- Decorative Background Element -->
-            <div class="absolute inset-0 overflow-hidden">
-                <div class="absolute -top-40 -right-40 w-96 h-96 bg-amber-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
-                <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
-            </div>
-
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
-                <span class="inline-block py-1 px-3 rounded-full bg-slate-800 border border-slate-700 text-amber-500 text-xs font-bold tracking-wider uppercase mb-6">
-                    Premier Mining Supply Partner
-                </span>
-                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight tracking-tight">
-                    Powering the <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">DRC Copperbelt</span>
-                </h1>
-                <p class="text-lg md:text-2xl text-slate-400 mb-10 max-w-2xl mx-auto font-light">
-                    Direct importer of high-performance mining tyres, lubricants, and heavy-duty spare parts.
-                </p>
-                <div class="flex justify-center">
-                    <a href="#products" class="bg-amber-500 text-slate-900 font-bold py-4 px-10 rounded-full hover:bg-amber-400 transition shadow-xl shadow-amber-500/20">
-                        View Catalog
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Stats / Overview Ribbon -->
-        <section class="bg-white border-b border-slate-200 py-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                    <div>
-                        <div class="text-3xl font-bold text-slate-900">100%</div>
-                        <div class="text-sm text-slate-500 uppercase tracking-wide mt-1">Direct Import</div>
-                    </div>
-                    <div>
-                        <div class="text-3xl font-bold text-slate-900">24/7</div>
-                        <div class="text-sm text-slate-500 uppercase tracking-wide mt-1">Operations Support</div>
-                    </div>
-                    <div>
-                        <div class="text-3xl font-bold text-slate-900">5+</div>
-                        <div class="text-sm text-slate-500 uppercase tracking-wide mt-1">Major Hubs</div>
-                    </div>
-                    <div>
-                        <div class="text-3xl font-bold text-slate-900">OEM</div>
-                        <div class="text-sm text-slate-500 uppercase tracking-wide mt-1">Verified Brands</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Products Section -->
-        <section id="products" class="py-20 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Core Product Lines</h2>
-                    <p class="mt-4 text-slate-600">Engineered for the harshest environments in Katanga.</p>
-                </div>
-                
-                <div class="grid md:grid-cols-3 gap-8">
-                    
-                    <!-- Tyres Card -->
-                    <div class="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 product-card border border-slate-100 relative overflow-hidden">
-                        <div class="absolute top-0 left-0 w-2 h-full bg-amber-500 group-hover:w-full group-hover:opacity-5 transition-all duration-300"></div>
-                        
-                        <!-- Themed SVG Icon for Tyres (using disc for wheel representation) -->
-                        <div class="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl mb-6 text-amber-600">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-disc"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l-2 1"/></svg>
-                        </div>
-
-                        <h3 class="text-xl font-bold text-slate-900 mb-3 relative z-10">Mining & OTR Tyres</h3>
-                        <p class="text-slate-600 mb-6 relative z-10 text-sm leading-relaxed">Heavy-duty Off-The-Road (OTR) sizes including 40.00R57. Brands: Triangle, LingLong, Apollo.</p>
-                        <ul class="text-xs font-semibold text-slate-500 space-y-2 uppercase tracking-wide relative z-10">
-                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-amber-500 rounded-full mr-2"></span>Rigid Dump Trucks</li>
-                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-amber-500 rounded-full mr-2"></span>Wheel Loaders</li>
-                        </ul>
-                    </div>
-
-                    <!-- Lubricants Card -->
-                    <div class="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 product-card border border-slate-100 relative overflow-hidden">
-                        <div class="absolute top-0 left-0 w-2 h-full bg-blue-600 group-hover:w-full group-hover:opacity-5 transition-all duration-300"></div>
-                        
-                        <!-- Product Image -->
-                        <div class="mb-6 relative z-10">
-                            <img src="images/lubplus-barrel.jpg" alt="Lubplus Industrial Lubricant Barrel" class="w-full h-48 object-cover rounded-xl shadow-md group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="w-full h-48 bg-blue-100 rounded-xl flex items-center justify-center text-3xl text-blue-600" style="display:none;">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplets"><path d="M7 16s.8-.8 2-.8 2 .8 2 .8"/><path d="M12 18.7s.8-.8 2-.8 2 .8 2 .8"/><path d="M5.5 12.5s.8-.8 2-.8 2 .8 2 .8"/><path d="M14.5 9.5s.8-.8 2-.8 2 .8 2 .8"/><path d="M3 3v18h18V3H3z"/></svg>
-                            </div>
-                        </div>
-
-                        <h3 class="text-xl font-bold text-slate-900 mb-3 relative z-10">Industrial Lubricants</h3>
-                        <p class="text-slate-600 mb-6 relative z-10 text-sm leading-relaxed">High-viscosity oils for extreme pressure. Brands: Petronas, TotalEnergies, Sinopec, Lubplus.</p>
-                        <ul class="text-xs font-semibold text-slate-500 space-y-2 uppercase tracking-wide relative z-10">
-                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></span>Engine Oils (15W40)</li>
-                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></span>Hydraulic ISO 68</li>
-                        </ul>
-                    </div>
-
-                    <!-- Spare Parts Card -->
-                    <div class="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 product-card border border-slate-100 relative overflow-hidden">
-                        <div class="absolute top-0 left-0 w-2 h-full bg-slate-800 group-hover:w-full group-hover:opacity-5 transition-all duration-300"></div>
-                        
-                        <!-- Themed SVG Icon for Spare Parts (using cog for mechanical parts) -->
-                        <div class="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center text-3xl mb-6 text-slate-700">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cog"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.43 1.43 0 0 0 1.4-1.4V11a1.43 1.43 0 0 0-1.4-1.4l-1.6-.4c-.1-.1-.2-.2-.4-.4l-.4-1.6a1.43 1.43 0 0 0-1.4-1.4H11a1.43 1.43 0 0 0-1.4 1.4l-.4 1.6c-.1.1-.2.2-.4.4l-1.6.4a1.43 1.43 0 0 0-1.4 1.4V13c0 .8.6 1.4 1.4 1.4l1.6.4c.1.1.2.2.4.4l.4 1.6c.1.7.7 1.2 1.4 1.2h2c.8 0 1.4-.6 1.4-1.4l.4-1.6c.1-.1.2-.2.4-.4z"/></svg>
-                        </div>
-
-                        <h3 class="text-xl font-bold text-slate-900 mb-3 relative z-10">Spare Parts</h3>
-                        <p class="text-slate-600 mb-6 relative z-10 text-sm leading-relaxed">Genuine consumables for CAT, Komatsu, Volvo, and Scania fleets.</p>
-                        <ul class="text-xs font-semibold text-slate-500 space-y-2 uppercase tracking-wide relative z-10">
-                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-slate-800 rounded-full mr-2"></span>Undercarriage</li>
-                            <li class="flex items-center"><span class="w-1.5 h-1.5 bg-slate-800 rounded-full mr-2"></span>Filters & Seals</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Product Images Gallery -->
-                <div class="mt-16">
-                    <h3 class="text-2xl font-bold text-slate-900 mb-8 text-center">Our Products in Action</h3>
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <!-- Lubplus Barrel Image -->
-                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <img src="images/lubplus-barrel.jpg" alt="Lubplus Industrial Lubricant" class="w-full h-64 object-cover hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x400/3b82f6/ffffff?text=Lubplus+Barrel';">
-                            <div class="p-4">
-                                <h4 class="font-bold text-slate-900">Lubplus Lubricants</h4>
-                                <p class="text-sm text-slate-600 mt-1">Premium industrial lubricants for heavy machinery</p>
-                            </div>
-                        </div>
-
-                        <!-- TOTAL Barrel Image -->
-                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <img src="images/total-barrel.jpg" alt="TOTAL Industrial Lubricant" class="w-full h-64 object-cover hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x400/ef4444/ffffff?text=TOTAL+Barrel';">
-                            <div class="p-4">
-                                <h4 class="font-bold text-slate-900">TOTAL Lubricants</h4>
-                                <p class="text-sm text-slate-600 mt-1">High-performance oils for mining operations</p>
-                            </div>
-                        </div>
-
-                        <!-- Motor Oil Products Image -->
-                        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-                            <img src="images/motor-oil-products.jpg" alt="Motor Oil and Grease Products" class="w-full h-64 object-cover hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x400/10b981/ffffff?text=Motor+Oil+Products';">
-                            <div class="p-4">
-                                <h4 class="font-bold text-slate-900">Motor Oils & Grease</h4>
-                                <p class="text-sm text-slate-600 mt-1">Full synthetic and premium grade lubricants</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Locations / Mission -->
-        <section id="locations" class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
-                    <div class="p-10 md:p-12 md:w-1/2 flex flex-col justify-center">
-                        <h2 class="text-3xl font-bold text-white mb-6">Strategic Presence</h2>
-                        <p class="text-slate-300 mb-8 leading-relaxed">
-                            We operate where you operate. With headquarters in **Lubumbashi** and major distribution hubs in **Kolwezi**, we ensure that downtime is minimized across the Copperbelt.
-                        </p>
-                        <div class="grid grid-cols-2 gap-6">
-                            <div class="border-l-4 border-amber-500 pl-4">
-                                <h4 class="text-white font-bold">Lubumbashi</h4>
-                                <span class="text-xs text-slate-400 uppercase">Headquarters</span>
-                            </div>
-                            <div class="border-l-4 border-blue-600 pl-4">
-                                <h4 class="text-white font-bold">Kolwezi</h4>
-                                <span class="text-xs text-slate-400 uppercase">Distribution Hub</span>
-                            </div>
-                            <div class="border-l-4 border-slate-600 pl-4">
-                                <h4 class="text-white font-bold">Likasi</h4>
-                                <span class="text-xs text-slate-400 uppercase">Support Center</span>
-                            </div>
-                            <div class="border-l-4 border-slate-600 pl-4">
-                                <h4 class="text-white font-bold">Fungurume</h4>
-                                <span class="text-xs text-slate-400 uppercase">Site Support</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="md:w-1/2 relative bg-slate-800">
-                        <!-- Abstract Map Representation using CSS Grid/Gradient (The fake image for location) -->
-                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.3) 1px, transparent 0); background-size: 24px 24px;"></div>
-                        <img src="https://placehold.co/800x800/1e293b/ffffff?text=Copperbelt+Map+Visual" alt="Map Visual" class="object-cover w-full h-full mix-blend-overlay opacity-50">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-                <div class="mb-4 md:mb-0">
-                    <span class="text-xl font-bold text-white">TEMA <span class="text-amber-500">GROUP</span></span>
-                    <p class="text-sm mt-1">Lubumbashi, DRC</p>
-                </div>
-                <div class="flex flex-col items-center md:items-end gap-3">
-                    <a href="https://wa.me/243811562990?text=Hello%20TEMA%20GROUP,%20I%20am%20interested%20in%20your%20mining%20supplies." target="_blank" class="bg-[#25D366] hover:bg-[#20BA5A] text-white font-semibold py-2.5 px-6 rounded-full shadow-lg hover:shadow-[#25D366]/20 transition-all duration-300 transform hover:scale-105 flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
-                        </svg>
-                        +243-811 562 990
-                    </a>
-                    <div class="text-sm text-center md:text-right">
-                        &copy; 2024 Tema Group SARL. All rights reserved. <a href="https://Temagroup.co" class="hover:text-amber-500 ml-2">Temagroup.co</a>
-                    </div>
-                </div>
-            </div>
+        <!-- Location -->
+        <div class="text-slate-400 text-sm">
+            <p>Lubumbashi, DRC</p>
+            <p class="mt-2">&copy; 2024 Tema Group SARL. All rights reserved.</p>
         </div>
-    </footer>
-
+    </div>
 </body>
 </html>
+
