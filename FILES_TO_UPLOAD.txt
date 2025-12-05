@@ -1,0 +1,25 @@
+FILES TO UPLOAD TO GODADDY HOSTING
+====================================
+
+Upload these files to your public_html folder:
+
+📁 ROOT FOLDER (public_html):
+   ✅ index.html
+   ✅ .htaccess
+
+📁 IMAGES FOLDER (public_html/images/):
+   ✅ lubplus-barrel.jpg
+   ✅ total-barrel.jpg
+   ✅ motor-oil-products.jpg
+
+IMPORTANT NOTES:
+- Upload the entire images/ folder with all 3 images inside
+- Make sure folder structure matches exactly
+- File names are case-sensitive!
+
+AFTER UPLOADING:
+1. Visit your domain: http://yourdomain.com
+2. Check if images load correctly
+3. Test WhatsApp buttons
+4. Verify all links work
+
